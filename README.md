@@ -11,6 +11,21 @@ A native macOS library for PlayStation 5 captures, written in Rust with GPUI. Th
 - **Clip conversion.** The app saves clips as MP4. If conversion fails, it keeps the complete transport stream or recognized fragmented MP4 for a later local retry.
 - **CLI included.** Use `ps5ctl` to search, open, copy and sync captures.
 
+## Download
+
+Prebuilt macOS 14+ disk images are published on [GitHub Releases](https://github.com/1905/rs-ps5/releases):
+
+- **Apple Silicon Macs (M1–M4):** `PS5Captures-<version>-arm64.dmg`
+- **Intel Macs:** `PS5Captures-<version>-x86_64.dmg`
+
+Open the DMG and drag `PS5Captures.app` to `Applications`. Because release builds are ad-hoc signed, right-click the app and choose **Open** on first launch (or run `xattr -dr com.apple.quarantine /Applications/PS5Captures.app`).
+
+To put the bundled `ps5ctl` CLI on your `PATH`:
+
+```sh
+ln -sfn /Applications/PS5Captures.app/Contents/MacOS/ps5ctl /usr/local/bin/ps5ctl
+```
+
 ## Build & run
 
 Use a macOS 14+ builder with current Xcode command line tools and stable Rust. The app uses ffmpeg when available. Without it, Rust converts supported MPEG-TS clips up to 256 MiB and AVFoundation handles compatible fragmented MP4 files. Install ffmpeg for larger transport streams and clips with timestamp discontinuities.
