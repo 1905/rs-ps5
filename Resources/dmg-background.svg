@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PS5 Captures DMG background. 1600x1000 = 800x500pt window at 2x.
+     Quiet zones: app icon around (400,500), Applications around (1200,500), band y 300-700. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#FAFCFF"/>
+      <stop offset="1" stop-color="#EEF4FC"/>
+    </linearGradient>
+    <radialGradient id="glowTop" gradientUnits="userSpaceOnUse" cx="1320" cy="40" r="760">
+      <stop offset="0" stop-color="#6FD2FF" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#A8D4F7" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBottom" gradientUnits="userSpaceOnUse" cx="240" cy="980" r="700">
+      <stop offset="0" stop-color="#5B9BE0" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#A8C8F0" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+      <stop offset="0" stop-color="#245AA2"/>
+      <stop offset="0.4" stop-color="#2E6DB4"/>
+      <stop offset="0.8" stop-color="#2C9BE0"/>
+      <stop offset="1" stop-color="#45D2FF"/>
+    </linearGradient>
+    <linearGradient id="sweepSoft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+      <stop offset="0" stop-color="#2E6DB4" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#33A0E6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#66DDFF" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="sweepRev" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="0">
+      <stop offset="0" stop-color="#2459A0" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#2E7FCB" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#55C8F8" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="arrow" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="910" y2="0">
+      <stop offset="0" stop-color="#2E6DB4" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#2C9BE0" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="blur" x="-10%" y="-60%" width="120%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#paper)"/>
+  <rect width="1600" height="1000" fill="url(#glowTop)"/>
+  <rect width="1600" height="1000" fill="url(#glowBottom)"/>
+
+  <!-- top sweep: thin on the left, swelling as it climbs out of the top right -->
+  <g>
+    <path d="M -20 246 C 420 262, 900 196, 1620 -4 L 1620 96 C 940 232, 440 276, -20 252 Z"
+          fill="#2E8FD6" opacity="0.18" filter="url(#blur)" transform="translate(0 16)"/>
+    <path d="M -20 246 C 420 262, 900 196, 1620 -4 L 1620 86 C 940 226, 440 272, -20 250 Z"
+          fill="url(#sweep)"/>
+    <path d="M -20 176 C 440 190, 880 124, 1620 -84 L 1620 -52 C 900 142, 450 200, -20 180 Z"
+          fill="url(#sweepSoft)" opacity="0.75"/>
+    <path d="M -20 118 C 380 128, 760 76, 1300 -60"
+          fill="none" stroke="url(#sweepSoft)" stroke-width="2.5" opacity="0.7"/>
+    <path d="M -20 292 C 520 306, 1000 254, 1620 132"
+          fill="none" stroke="url(#sweepSoft)" stroke-width="2" opacity="0.55"/>
+  </g>
+
+  <!-- bottom sweep: thick on the left, thinning toward the right -->
+  <g>
+    <path d="M -20 868 C 500 894, 1040 838, 1620 742 L 1620 752 C 1060 856, 520 944, -20 968 Z"
+          fill="#2459A0" opacity="0.16" filter="url(#blur)" transform="translate(0 16)"/>
+    <path d="M -20 868 C 500 894, 1040 838, 1620 742 L 1620 748 C 1060 852, 520 936, -20 956 Z"
+          fill="url(#sweep)"/>
+    <path d="M -20 992 C 520 972, 1060 884, 1620 792 L 1620 802 C 1080 904, 540 1010, -20 1040 Z"
+          fill="url(#sweepRev)" opacity="0.7"/>
+    <path d="M -20 820 C 480 842, 1020 792, 1620 706"
+          fill="none" stroke="url(#sweepRev)" stroke-width="2" opacity="0.55"/>
+    <path d="M 300 1010 C 760 968, 1180 900, 1620 846"
+          fill="none" stroke="url(#sweepRev)" stroke-width="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- drag arrow, kept faint; delete this group for a bare background -->
+  <g id="arrow" fill="none" stroke="url(#arrow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 700 500 H 896"/>
+    <path d="M 868 472 L 898 500 L 868 528"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+/.agent-tasks/
+/.build/
+/build/
+/target/
+.DS_Store

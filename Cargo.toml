@@ -1,0 +1,43 @@
+[package]
+name = "ps5-captures"
+version = "2.0.0"
+edition = "2024"
+publish = false
+default-run = "PS5Captures"
+
+[[bin]]
+name = "PS5Captures"
+path = "src/bin/desktop/main.rs"
+required-features = ["desktop"]
+
+[features]
+default = ["desktop"]
+desktop = ["dep:gpui", "dep:async-channel", "dep:image", "dep:lru"]
+
+[dependencies]
+anyhow = "1"
+async-channel = { version = "2", optional = true }
+chrono = { version = "0.4", features = ["serde"] }
+gpui = { version = "=0.2.2", features = ["runtime_shaders"], optional = true }
+hls-transmux = { version = "0.10", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"], optional = true }
+# GPUI 0.2.2 pulls xattr 0.2.3, which still references Linux ENOATTR.
+libc = "=0.2.189"
+lru = { version = "0.18", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time"] }
+url = "2"
+wait-timeout = "0.2"
+
+[build-dependencies]
+cc = "1"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = "debuginfo"
