@@ -23,6 +23,7 @@ trap 'rm -rf "$STAGE"' EXIT
 APP="$STAGE/PS5Captures.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/PS5Captures" "$APP/Contents/MacOS/"
+cp "$BIN/ps5ctl" "$APP/Contents/MacOS/"
 cp "$BIN/ps5ctl" "$STAGE/ps5ctl"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 VERSION=$(awk -F '"' '/^version = /{print $2; exit}' Cargo.toml)
@@ -42,9 +43,10 @@ cat > "$APP/Contents/Info.plist" <<EOF
 </dict></plist>
 EOF
 plutil -lint "$APP/Contents/Info.plist"
+codesign --force --sign "${PS5CTL_SIGN_IDENTITY:--}" --identifier local.ps5ctl "$APP/Contents/MacOS/ps5ctl"
 codesign --force --sign "${PS5_SIGN_IDENTITY:--}" "$APP"
 codesign --force --sign "${PS5CTL_SIGN_IDENTITY:--}" --identifier local.ps5ctl "$STAGE/ps5ctl"
-codesign --verify --strict "$APP"
+codesign --verify --deep --strict "$APP"
 codesign --verify --strict "$STAGE/ps5ctl"
 mkdir -p build/rust
 if [[ -d build/rust/PS5Captures.app ]]; then
